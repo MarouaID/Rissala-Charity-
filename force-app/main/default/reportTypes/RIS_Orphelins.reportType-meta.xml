@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Orphelin__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>Orphelins avec leur statut de parrainage, leur maman et leur parrain</description>
+    <label>RIS - Orphelins</label>
+    <sections>
+        <columns><checkedByDefault>true</checkedByDefault><field>Name</field><table>Orphelin__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Beneficiaire__c</field><table>Orphelin__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Age__c</field><table>Orphelin__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Sexe__c</field><table>Orphelin__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Niveau_scolaire__c</field><table>Orphelin__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Statut_parrainage__c</field><table>Orphelin__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Parrain__c</field><table>Orphelin__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Date_debut_parrainage__c</field><table>Orphelin__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Date_fin_parrainage__c</field><table>Orphelin__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Etablissement_scolaire__c</field><table>Orphelin__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>CreatedDate</field><table>Orphelin__c</table></columns>
+        <masterLabel>Orphelins</masterLabel>
+    </sections>
+</ReportType>

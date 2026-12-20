@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Accès aux orphelins et aux champs de parrainage (membre B)</description>
+    <fieldPermissions><editable>true</editable><field>Opportunity.Orphelin__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Orphelin__c.Age__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Orphelin__c.Date_debut_parrainage__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Orphelin__c.Date_fin_parrainage__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Orphelin__c.Etablissement_scolaire__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Orphelin__c.Etat_de_sante__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Orphelin__c.Niveau_scolaire__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Orphelin__c.Parrain__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Orphelin__c.Sexe__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Orphelin__c.Statut_parrainage__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>npe03__Recurring_Donation__c.Orphelin_parraine__c</field><readable>true</readable></fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>RIS Parrainage</label>
+    <objectPermissions>
+        <allowCreate>false</allowCreate>
+        <allowDelete>false</allowDelete>
+        <allowEdit>false</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>Beneficiaire__c</object>
+        <viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <objectPermissions>
+        <allowCreate>true</allowCreate>
+        <allowDelete>true</allowDelete>
+        <allowEdit>true</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>Orphelin__c</object>
+        <viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <tabSettings>
+        <tab>Orphelin__c</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+</PermissionSet>
