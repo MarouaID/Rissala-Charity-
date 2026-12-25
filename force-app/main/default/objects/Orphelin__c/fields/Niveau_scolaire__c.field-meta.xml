@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Niveau_scolaire__c</fullName>
+    <label>Niveau scolaire</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Prescolaire</fullName><default>false</default><label>Préscolaire</label></value>
+            <value><fullName>Primaire</fullName><default>false</default><label>Primaire</label></value>
+            <value><fullName>College</fullName><default>false</default><label>Collège</label></value>
+            <value><fullName>Lycee</fullName><default>false</default><label>Lycée</label></value>
+            <value><fullName>Universite</fullName><default>false</default><label>Université</label></value>
+            <value><fullName>Formation_professionnelle</fullName><default>false</default><label>Formation professionnelle</label></value>
+            <value><fullName>Non_scolarise</fullName><default>false</default><label>Non scolarisé</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

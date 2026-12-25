@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Email_Remerciement</name>
+        <label>Envoyer l&apos;email de remerciement</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <connector>
+            <targetReference>Tache_Email_Historique</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>$Record.npsp__Primary_Contact__r.Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <stringValue>Merci pour votre don à Rissala Charity</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>TT_Corps_Email</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <decisions>
+        <name>Decision_Email_Donateur</name>
+        <label>Le donateur a-t-il un email ?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Pas d&apos;email</defaultConnectorLabel>
+        <rules>
+            <name>Email_present</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.npsp__Primary_Contact__r.Email</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Email_Remerciement</targetReference>
+            </connector>
+            <label>Email présent</label>
+        </rules>
+    </decisions>
+    <description>Envoie un email de remerciement au donateur quand un don (opportunité) passe à Closed Won, et l&apos;enregistre dans l&apos;historique d&apos;activité du donateur.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>F_Phrase_Orphelin</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.Orphelin__c}), &quot;Votre générosité permet à des enfants orphelins de poursuivre leur scolarité et de grandir dans de bonnes conditions.&quot;, &quot;Grâce à vous, &quot; &amp; {!$Record.Orphelin__r.Name} &amp; &quot; peut poursuivre sa scolarité et grandir dans de bonnes conditions.&quot;)</expression>
+    </formulas>
+    <interviewLabel>RIS - Remerciement Don {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RIS - Remerciement Don</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Tache_Email_Historique</name>
+        <label>Enregistrer l&apos;email dans l&apos;historique</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>ActivityDate</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>TT_Corps_Email</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>Email : Merci pour votre don à Rissala Charity</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TaskSubtype</field>
+            <value>
+                <stringValue>Email</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhoId</field>
+            <value>
+                <elementReference>$Record.npsp__Primary_Contact__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+    </recordCreates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Decision_Email_Donateur</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>StageName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Closed Won</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>npsp__Primary_Contact__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>TT_Corps_Email</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Bonjour {!$Record.npsp__Primary_Contact__r.FirstName},
+
+Toute l&apos;équipe de Rissala Charity vous remercie chaleureusement pour votre don de {!$Record.Amount} reçu le {!$Record.CloseDate}.
+
+{!F_Phrase_Orphelin}
+
+Avec toute notre gratitude,
+L&apos;équipe Rissala Charity</text>
+    </textTemplates>
+</Flow>
