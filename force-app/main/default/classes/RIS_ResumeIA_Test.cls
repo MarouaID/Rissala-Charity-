@@ -30,7 +30,15 @@ private class RIS_ResumeIA_Test {
         return JSON.serialize(new Map<String, Object>{ 'candidates' => new List<Object>{ candidat } });
     }
 
-    // Données de test : une mère, un enfant, une visite sans niveau d'urgence
+    private static Visite__c visiteAncienne() {
+        return [SELECT Id FROM Visite__c WHERE Date_visite__c < TODAY LIMIT 1];
+    }
+
+    private static Visite__c visiteRecente() {
+        return [SELECT Id FROM Visite__c WHERE Date_visite__c = TODAY LIMIT 1];
+    }
+
+    // Données de test : une mère, un enfant, une visite il y a 6 mois et une aujourd'hui
     @TestSetup
     static void creerDonnees() {
         Beneficiaire__c mere = new Beneficiaire__c(Name = 'Mère Test', Statut__c = 'Active');
@@ -43,38 +51,61 @@ private class RIS_ResumeIA_Test {
         );
         insert enfant;
 
-        insert new Visite__c(
-            Orphelin__c = enfant.Id,
-            Observations__c = 'L\'enfant a de la fièvre depuis une semaine.',
-            Besoins_identifies__c = 'Soins médicaux;Vêtements'
-        );
+        insert new List<Visite__c>{
+            new Visite__c(
+                Orphelin__c = enfant.Id,
+                Date_visite__c = Date.today().addMonths(-6),
+                Observations__c = 'Enfant en bonne santé, bons résultats scolaires.'
+            ),
+            new Visite__c(
+                Orphelin__c = enfant.Id,
+                Date_visite__c = Date.today(),
+                Observations__c = 'L\'enfant a de la fièvre depuis une semaine.',
+                Besoins_identifies__c = 'Soins médicaux;Vêtements'
+            )
+        };
     }
 
     @IsTest
-    static void leResumeEtLUrgenceSontEcrits() {
+    static void leResumeLUrgenceEtLEvolutionSontEcrits() {
         String reponse = reponseGemini(new List<String>{
-            '{"resume": "Résumé de test.", ',
-            '"niveau_urgence": "Élevé"}'
+            '{"resume": "Résumé de test.", "niveau_urgence": "Élevé", ',
+            '"evolution": "La santé s\'est dégradée."}'
         });
         Test.setMock(HttpCalloutMock.class, new FausseReponseGemini(200, reponse));
-        Visite__c v = [SELECT Id FROM Visite__c LIMIT 1];
+        Visite__c v = visiteRecente();
 
         Test.startTest();
         RIS_ResumeIA.genererResumes(new List<Id>{ v.Id });
         Test.stopTest();   // force l'exécution du travail en arrière-plan
 
-        v = [SELECT Resume_IA__c, Niveau_urgence__c FROM Visite__c WHERE Id = :v.Id];
+        v = [SELECT Resume_IA__c, Niveau_urgence__c, Evolution_IA__c FROM Visite__c WHERE Id = :v.Id];
         Assert.areEqual('Résumé de test.', v.Resume_IA__c, 'Le résumé doit être écrit.');
         Assert.areEqual('Élevé', v.Niveau_urgence__c, 'Le niveau proposé doit être écrit s\'il était vide.');
+        Assert.areEqual('La santé s\'est dégradée.', v.Evolution_IA__c, 'L\'évolution doit être écrite.');
+    }
+
+    @IsTest
+    static void unePremiereVisiteNAPasDEvolution() {
+        String reponse = reponseGemini(new List<String>{ '{"resume": "Résumé de test.", "niveau_urgence": "Faible"}' });
+        Test.setMock(HttpCalloutMock.class, new FausseReponseGemini(200, reponse));
+        Visite__c v = visiteAncienne();
+
+        Test.startTest();
+        RIS_ResumeIA.genererResumes(new List<Id>{ v.Id });
+        Test.stopTest();
+
+        v = [SELECT Evolution_IA__c FROM Visite__c WHERE Id = :v.Id];
+        Assert.areEqual(RIS_ResumeIA.PREMIERE_VISITE, v.Evolution_IA__c, 'Sans visite précédente, le texte fixe doit être écrit.');
     }
 
     @IsTest
     static void leNiveauChoisiParLAssistanteEstConserve() {
-        Visite__c v = [SELECT Id FROM Visite__c LIMIT 1];
+        Visite__c v = visiteRecente();
         v.Niveau_urgence__c = 'Faible';
         update v;
 
-        String reponse = reponseGemini(new List<String>{ '{"resume": "Résumé de test.", "niveau_urgence": "Élevé"}' });
+        String reponse = reponseGemini(new List<String>{ '{"resume": "Résumé de test.", "niveau_urgence": "Élevé", "evolution": "x"}' });
         Test.setMock(HttpCalloutMock.class, new FausseReponseGemini(200, reponse));
 
         Test.startTest();
@@ -89,15 +120,45 @@ private class RIS_ResumeIA_Test {
     @IsTest
     static void uneErreurDeGeminiNeChangeRien() {
         Test.setMock(HttpCalloutMock.class, new FausseReponseGemini(500, '{"error":"panne"}'));
-        Visite__c v = [SELECT Id FROM Visite__c LIMIT 1];
+        Visite__c v = visiteRecente();
 
         Test.startTest();
         RIS_ResumeIA.genererResumes(new List<Id>{ v.Id });
         Test.stopTest();
 
-        v = [SELECT Resume_IA__c, Niveau_urgence__c FROM Visite__c WHERE Id = :v.Id];
+        v = [SELECT Resume_IA__c, Niveau_urgence__c, Evolution_IA__c FROM Visite__c WHERE Id = :v.Id];
         Assert.isNull(v.Resume_IA__c, 'En cas d\'erreur, Résumé IA doit rester vide.');
         Assert.isNull(v.Niveau_urgence__c, 'En cas d\'erreur, le niveau doit rester vide.');
+        Assert.isNull(v.Evolution_IA__c, 'En cas d\'erreur, Évolution IA doit rester vide.');
+    }
+
+    @IsTest
+    static void laVisitePrecedenteEstLaBonne() {
+        List<Visite__c> historique = [
+            SELECT Id, Orphelin__c, CreatedDate, Date_visite__c
+            FROM Visite__c
+            ORDER BY Date_visite__c DESC, CreatedDate DESC
+        ];
+        Visite__c recente = historique[0];
+        Visite__c ancienne = historique[1];
+
+        Assert.areEqual(ancienne.Id, RIS_ResumeIA.trouverPrecedente(recente, historique).Id, 'La précédente de la récente est l\'ancienne.');
+        Assert.isNull(RIS_ResumeIA.trouverPrecedente(ancienne, historique), 'La plus ancienne n\'a pas de précédente.');
+    }
+
+    @IsTest
+    static void laConsigneContientLaVisitePrecedente() {
+        Visite__c actuelle = new Visite__c(Observations__c = 'Fièvre.');
+        Visite__c precedente = new Visite__c(Observations__c = 'Bonne santé.');
+
+        String avec = RIS_ResumeIA.construireConsigne(actuelle, precedente);
+        String sans = RIS_ResumeIA.construireConsigne(actuelle);
+
+        Assert.isTrue(avec.contains('VISITE PRÉCÉDENTE'), 'La visite précédente doit être envoyée.');
+        Assert.isTrue(avec.contains('Bonne santé.'), 'Les observations précédentes doivent être envoyées.');
+        Assert.isTrue(avec.contains('"evolution"'), 'L\'évolution doit être demandée.');
+        Assert.isFalse(sans.contains('VISITE PRÉCÉDENTE'), 'Sans précédente, rien ne doit être envoyé.');
+        Assert.isFalse(sans.contains('"evolution"'), 'Sans précédente, l\'évolution ne doit pas être demandée.');
     }
 
     @IsTest
