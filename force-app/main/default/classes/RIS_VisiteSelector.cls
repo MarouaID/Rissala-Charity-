@@ -21,4 +21,16 @@ public with sharing class RIS_VisiteSelector {
             ORDER BY Date_visite__c DESC, CreatedDate DESC
         ];
     }
+
+        // Les visites à transmettre au parrain, avec l'enfant et son parrain
+    public static List<Visite__c> pourRapportParrain(List<Id> ids) {
+        return [
+            SELECT Id, Date_visite__c, Situation_scolaire__c, Resume_IA__c, Evolution_IA__c,
+                   Message_parrain__c,
+                   Orphelin__r.Name, Orphelin__r.Sexe__c, Orphelin__r.Niveau_scolaire__c,
+                   Orphelin__r.Parrain__c, Orphelin__r.Parrain__r.FirstName, Orphelin__r.Parrain__r.Email
+            FROM Visite__c
+            WHERE Id IN :ids
+        ];
+    }
 }
