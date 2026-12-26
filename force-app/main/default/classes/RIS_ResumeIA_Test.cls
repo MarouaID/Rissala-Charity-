@@ -96,7 +96,7 @@ private class RIS_ResumeIA_Test {
         Test.stopTest();
 
         v = [SELECT Evolution_IA__c FROM Visite__c WHERE Id = :v.Id];
-        Assert.areEqual(RIS_ResumeIA.PREMIERE_VISITE, v.Evolution_IA__c, 'Sans visite précédente, le texte fixe doit être écrit.');
+        Assert.areEqual(RIS_ResumeIAService.PREMIERE_VISITE, v.Evolution_IA__c, 'Sans visite précédente, le texte fixe doit être écrit.');
     }
 
     @IsTest
@@ -142,8 +142,8 @@ private class RIS_ResumeIA_Test {
         Visite__c recente = historique[0];
         Visite__c ancienne = historique[1];
 
-        Assert.areEqual(ancienne.Id, RIS_ResumeIA.trouverPrecedente(recente, historique).Id, 'La précédente de la récente est l\'ancienne.');
-        Assert.isNull(RIS_ResumeIA.trouverPrecedente(ancienne, historique), 'La plus ancienne n\'a pas de précédente.');
+        Assert.areEqual(ancienne.Id, RIS_ResumeIAService.trouverPrecedente(recente, historique).Id, 'La précédente de la récente est l\'ancienne.');
+        Assert.isNull(RIS_ResumeIAService.trouverPrecedente(ancienne, historique), 'La plus ancienne n\'a pas de précédente.');
     }
 
     @IsTest
@@ -151,8 +151,8 @@ private class RIS_ResumeIA_Test {
         Visite__c actuelle = new Visite__c(Observations__c = 'Fièvre.');
         Visite__c precedente = new Visite__c(Observations__c = 'Bonne santé.');
 
-        String avec = RIS_ResumeIA.construireConsigne(actuelle, precedente);
-        String sans = RIS_ResumeIA.construireConsigne(actuelle);
+        String avec = RIS_ResumeIAService.construireConsigne(actuelle, precedente);
+        String sans = RIS_ResumeIAService.construireConsigne(actuelle);
 
         Assert.isTrue(avec.contains('VISITE PRÉCÉDENTE'), 'La visite précédente doit être envoyée.');
         Assert.isTrue(avec.contains('Bonne santé.'), 'Les observations précédentes doivent être envoyées.');
@@ -163,14 +163,14 @@ private class RIS_ResumeIA_Test {
 
     @IsTest
     static void unNiveauHorsListeEstIgnore() {
-        RIS_ResumeIA.Resultat r = RIS_ResumeIA.lireResultat('{"resume": "Texte.", "niveau_urgence": "Critique"}');
+        RIS_ResumeIAService.Resultat r = RIS_ResumeIAService.lireResultat('{"resume": "Texte.", "niveau_urgence": "Critique"}');
         Assert.areEqual('Texte.', r.resume, 'Le résumé doit être lu.');
         Assert.isNull(r.niveauUrgence, 'Un niveau qui n\'est pas dans la liste doit être ignoré.');
     }
 
     @IsTest
     static void uneReponseIllisibleRenvoieNull() {
-        Assert.isNull(RIS_ResumeIA.lireResultat('ceci n\'est pas du JSON'), 'Une réponse illisible doit renvoyer null.');
+        Assert.isNull(RIS_ResumeIAService.lireResultat('ceci n\'est pas du JSON'), 'Une réponse illisible doit renvoyer null.');
     }
 
     @IsTest
@@ -180,7 +180,7 @@ private class RIS_ResumeIA_Test {
             Besoins_identifies__c = 'Logement;Autre'
         );
 
-        String consigne = RIS_ResumeIA.construireConsigne(v);
+        String consigne = RIS_ResumeIAService.construireConsigne(v);
 
         Assert.isTrue(consigne.contains('Observations : Enfant en bonne santé.'), 'Les observations doivent être envoyées.');
         Assert.isTrue(consigne.contains('Logement, Autre'), 'Les besoins doivent être séparés par des virgules.');
