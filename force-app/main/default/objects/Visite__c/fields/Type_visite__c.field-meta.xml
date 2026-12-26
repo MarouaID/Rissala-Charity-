@@ -11,9 +11,9 @@
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>
-                <fullName>Semestrielle</fullName>
+                <fullName>Annuelle</fullName>
                 <default>true</default>
-                <label>Semestrielle</label>
+                <label>Annuelle</label>
             </value>
             <value>
                 <fullName>Suivi</fullName>

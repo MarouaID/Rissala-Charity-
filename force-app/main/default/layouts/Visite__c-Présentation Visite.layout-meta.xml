@@ -58,6 +58,10 @@
                 <behavior>Edit</behavior>
                 <field>Assistante__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Evolution_IA__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns/>
         <style>TwoColumnsTopToBottom</style>
