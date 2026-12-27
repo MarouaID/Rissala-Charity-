@@ -5,5 +5,16 @@
         <members>Orphelin__c-Orphelin Layout</members>
         <name>Layout</name>
     </types>
+    <types>
+        <members>RIS_Visites</members>
+        <members>RIS_Visites/RIS_Visites_realisees</members>
+        <members>RIS_Visites/RIS_Visites_urgentes</members>
+        <members>RIS_Visites/RIS_Enfants_non_visites</members>
+        <name>Report</name>
+    </types>
+    <types>
+        <members>B_n_ficiaires_avec_orphelins_et_visites</members>
+        <name>ReportType</name>
+    </types>
     <version>68.0</version>
 </Package>
