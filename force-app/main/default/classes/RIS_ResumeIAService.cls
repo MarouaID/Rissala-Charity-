@@ -32,10 +32,18 @@ public with sharing class RIS_ResumeIAService {
             if (r == null || String.isBlank(r.resume)) {
                 continue;
             }
+            appliquerReglesFixes(actuelle, r);
             aMettreAJour.add(preparerMiseAJour(v, precedente, r));
         }
         if (!aMettreAJour.isEmpty()) {
             update aMettreAJour;
+        }
+    }
+
+        // Règle fixe, indépendante de l'IA : une visite d'urgence n'est jamais classée Faible
+    public static void appliquerReglesFixes(Visite__c actuelle, Resultat r) {
+        if (actuelle.Type_visite__c == 'Urgence' && r.niveauUrgence == 'Faible') {
+            r.niveauUrgence = 'Moyen';
         }
     }
 
@@ -76,7 +84,9 @@ public with sharing class RIS_ResumeIAService {
             + '- "resume" : un résumé en français de la visite actuelle, neutre et factuel, de 3 phrases maximum, qui se termine par les besoins prioritaires ;\n'
             + '- "niveau_urgence" : exactement "Faible", "Moyen" ou "Élevé". '
             + 'Élevé = danger pour la santé ou la sécurité de l\'enfant, ou besoin vital immédiat. '
-            + 'Moyen = besoin réel à traiter dans le mois. Faible = situation stable.\n';
+            + 'Moyen = besoin réel à traiter dans le mois. Faible = situation stable. '
+            + 'Exemples : fièvre depuis plusieurs jours sans soins = Élevé ; enfant sans logement ou sans nourriture = Élevé ; '
+            + 'besoin de fournitures scolaires ou de vêtements = Moyen ; enfant en bonne santé et scolarisé, sans besoin particulier = Faible.\n';
         if (precedente != null) {
             consigne += '- "evolution" : en 2 phrases maximum, les changements significatifs de la situation de l\'enfant '
                 + 'et de sa famille depuis la VISITE PRÉCÉDENTE (santé, scolarité, famille, besoins) ; si rien n\'a changé, dis-le.\n';

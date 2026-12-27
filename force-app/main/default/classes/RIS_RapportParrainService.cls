@@ -45,7 +45,9 @@ public with sharing class RIS_RapportParrainService {
             + 'Règles de confidentialité : ne mentionne aucun diagnostic ni détail médical précis, '
             + 'ni la situation financière ou les difficultés de la famille ; '
             + 'parle de la scolarité, du bien-être général et des progrès de l\'enfant. '
-            + 'N\'invente aucun fait absent des informations ci-dessous.\n\n';
+            + 'N\'invente aucun fait absent des informations ci-dessous et reste nuancé (pas d\'exagération). '
+            + 'Ne remercie pas le parrain et ne rappelle pas qu\'il s\'agit d\'une visite annuelle : '
+            + 'le message qui entoure ton paragraphe le fait déjà.\n\n';
         consigne += ligne('Prénom de l\'enfant', prenom(v.Orphelin__r.Name));
         consigne += ligne('Sexe', v.Orphelin__r.Sexe__c);
         consigne += ligne('Niveau scolaire', v.Orphelin__r.Niveau_scolaire__c);

@@ -195,4 +195,26 @@ private class RIS_ResumeIA_Test {
 
         Assert.areEqual(0, [SELECT COUNT() FROM AsyncApexJob WHERE JobType = 'Queueable'], 'Aucun travail ne doit être lancé.');
     }
+
+        @IsTest
+    static void uneVisiteUrgenceNEstJamaisFaible() {
+        Visite__c v = new Visite__c(Type_visite__c = 'Urgence');
+        RIS_ResumeIAService.Resultat r = new RIS_ResumeIAService.Resultat();
+        r.niveauUrgence = 'Faible';
+
+        RIS_ResumeIAService.appliquerReglesFixes(v, r);
+
+        Assert.areEqual('Moyen', r.niveauUrgence, 'Une visite d\'urgence classée Faible par l\'IA doit passer à Moyen.');
+    }
+
+    @IsTest
+    static void uneVisiteAnnuelleFaibleResteFaible() {
+        Visite__c v = new Visite__c(Type_visite__c = 'Annuelle');
+        RIS_ResumeIAService.Resultat r = new RIS_ResumeIAService.Resultat();
+        r.niveauUrgence = 'Faible';
+
+        RIS_ResumeIAService.appliquerReglesFixes(v, r);
+
+        Assert.areEqual('Faible', r.niveauUrgence, 'La règle ne concerne que les visites d\'urgence.');
+    }
 }
