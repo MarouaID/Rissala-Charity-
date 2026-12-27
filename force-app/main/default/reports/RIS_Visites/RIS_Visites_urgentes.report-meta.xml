@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Beneficiaire__c$Name</field>
+    </columns>
+    <columns>
+        <field>Beneficiaire__c.Orphelins__r$Name</field>
+    </columns>
+    <columns>
+        <field>Beneficiaire__c.Orphelins__r.Visites__r$Name</field>
+    </columns>
+    <columns>
+        <field>Beneficiaire__c.Orphelins__r.Visites__r$Date_visite__c</field>
+    </columns>
+    <columns>
+        <field>Beneficiaire__c.Orphelins__r.Visites__r$Type_visite__c</field>
+    </columns>
+    <columns>
+        <field>Beneficiaire__c.Orphelins__r.Visites__r$Statut__c</field>
+    </columns>
+    <columns>
+        <field>Beneficiaire__c.Orphelins__r.Visites__r$Assistante__c</field>
+    </columns>
+    <columns>
+        <field>Beneficiaire__c.Orphelins__r.Visites__r$Resume_IA__c</field>
+    </columns>
+    <description>Visites dont le niveau d&apos;urgence est Élevé, à traiter en priorité (membre C).</description>
+    <filter>
+        <criteriaItems>
+            <column>Beneficiaire__c.Orphelins__r.Visites__r$Niveau_urgence__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Élevé</value>
+        </criteriaItems>
+        <language>fr</language>
+    </filter>
+    <format>Tabular</format>
+    <name>Visites urgentes</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>B_n_ficiaires_avec_orphelins_et_visites__c</reportType>
+    <scope>user</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <sortColumn>Beneficiaire__c.Orphelins__r.Visites__r$Date_visite__c</sortColumn>
+    <sortOrder>Desc</sortOrder>
+    <timeFrameFilter>
+        <dateColumn>Beneficiaire__c.Orphelins__r.Visites__r$Date_visite__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>
