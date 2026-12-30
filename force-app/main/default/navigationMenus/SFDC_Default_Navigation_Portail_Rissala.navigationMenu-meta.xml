@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NavigationMenu xmlns="http://soap.sforce.com/2006/04/metadata">
+    <container>Portail Rissala</container>
+    <containerType>Network</containerType>
+    <label>Default Navigation</label>
+    <navigationMenuItem>
+        <defaultListViewId>All</defaultListViewId>
+        <label>Mes Familles</label>
+        <position>1</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>Beneficiaire__c</target>
+        <type>SalesforceObject</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <defaultListViewId>All</defaultListViewId>
+        <label>Enfants</label>
+        <position>2</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>Orphelin__c</target>
+        <type>SalesforceObject</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <defaultListViewId>All</defaultListViewId>
+        <label>Visites</label>
+        <position>3</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>Visite__c</target>
+        <type>SalesforceObject</type>
+    </navigationMenuItem>
+</NavigationMenu>
