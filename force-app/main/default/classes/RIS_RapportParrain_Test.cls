@@ -130,4 +130,25 @@ private class RIS_RapportParrain_Test {
 
         Assert.areEqual(0, [SELECT COUNT() FROM AsyncApexJob WHERE JobType = 'Queueable'], 'Aucun travail ne doit être lancé.');
     }
+
+     // L'e-mail part de l'adresse « Association Rissala » si elle existe dans l'org,
+    // sinon il garde simplement ce nom d'affichage (les deux ne peuvent pas être combinés).
+    @IsTest
+    static void lExpediteurEstLAssociation() {
+        Contact parrain = [SELECT Id FROM Contact LIMIT 1];
+        Visite__c v = new Visite__c();
+        v.Orphelin__r = new Orphelin__c(Name = 'Yassine Test', Parrain__c = parrain.Id);
+
+        Messaging.SingleEmailMessage mail = RIS_RapportParrainService.preparerEmail(v, 'Message de test');
+
+        Id adresse = RIS_RapportParrainService.adresseOrganisation();
+        if (adresse != null) {
+            Assert.areEqual(adresse, mail.getOrgWideEmailAddressId(), 'Doit partir de l\'adresse de l\'association');
+            Assert.isNull(mail.getSenderDisplayName(), 'Pas de nom d\'affichage en plus de l\'adresse');
+        } else {
+            Assert.areEqual(RIS_RapportParrainService.EXPEDITEUR, mail.getSenderDisplayName(), 'Nom d\'affichage attendu');
+            Assert.isNull(mail.getOrgWideEmailAddressId(), 'Aucune adresse de l\'organisation');
+        }
+    }
+
 }
