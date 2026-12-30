@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <description>Accès aux orphelins et aux champs de parrainage (membre B)</description>
+    <fieldPermissions><editable>false</editable><field>Orphelin__c.Nom_du_parrain__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Opportunity.Orphelin__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Orphelin__c.Age__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Orphelin__c.Date_debut_parrainage__c</field><readable>true</readable></fieldPermissions>
