@@ -1,0 +1,66 @@
+{
+  "appPageId" : "bfee35ab-c072-4611-87d1-7d2848959775",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "6178c25c-adbb-4fbd-a986-6a72a8a6b5d4",
+  "label" : "Détails de lenregistrement",
+  "regions" : [ {
+    "id" : "4945d6f2-fef1-4218-9d32-b2022acd48c7",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:recordHeadline",
+      "id" : "e73b38e8-999d-42e6-b570-dfb9ae6f2e36",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "detailsTabLabel" : "Details",
+        "discussionsTabLabel" : "Feed",
+        "recordId" : "{!recordId}",
+        "relatedTabLabel" : "Related",
+        "showLegacyActivityComposer" : false,
+        "tab1Type" : "details",
+        "tab2Type" : "related",
+        "tab3Type" : "chatter",
+        "tab4Type" : "none",
+        "timelineTabLabel" : "Activity"
+      },
+      "componentName" : "forceCommunity:recordHomeTabs",
+      "id" : "e981dc4a-faee-4163-924a-eb9132e4226f",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "7cf2874a-1d7c-4464-8006-ca732b62ac93",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "139385b1-bc8c-414e-a7f6-d3cde3669087",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "f5976fa9-bc71-462d-b8e9-b1c73ae519c8",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "916bfe9a-3c79-48c2-bf2d-23cb5f8fd4df",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail"
+}

@@ -1,0 +1,126 @@
+{
+  "activeBrandingSetId" : "9f158399-fcc0-4fbb-8c4f-5266b26f1a79",
+  "customCSS" : "",
+  "developerName" : "starter",
+  "id" : "d2403389-5d4a-4e76-9201-8005f0875467",
+  "label" : "Build Your Own",
+  "layouts" : {
+    "Inner" : "3ee3342a-79a2-4e3e-a28f-0683806f17b3",
+    "Login" : "215ed58a-875b-46b9-8413-91ec3a4f8e60",
+    "ServiceNotAvailable" : "76457cfb-1759-4d54-b936-40a5552ab160"
+  },
+  "type" : "theme",
+  "views" : [ {
+    "componentAttributes" : { },
+    "componentName" : "salesforceIdentity:loginBody2",
+    "id" : "215ed58a-875b-46b9-8413-91ec3a4f8e60",
+    "label" : "Login",
+    "regions" : [ {
+      "id" : "b5422b2d-f216-4cd9-87b4-7d80a753ecc8",
+      "regionName" : "header",
+      "type" : "region"
+    }, {
+      "id" : "50196a2a-e167-4492-aadf-741c0734a1ae",
+      "regionName" : "content",
+      "type" : "region"
+    }, {
+      "id" : "3cac71c8-3ad1-4967-8acf-73af2531c9f8",
+      "regionName" : "footer",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1440,
+      "isPageWidthFixed" : true
+    },
+    "componentName" : "siteforce:starterBody",
+    "id" : "3ee3342a-79a2-4e3e-a28f-0683806f17b3",
+    "label" : "Default",
+    "regions" : [ {
+      "components" : [ {
+        "componentAttributes" : {
+          "maxAutoCompleteResults" : 5,
+          "searchLabel" : "Search...",
+          "searchObjects" : [ {
+            "isPublic" : true,
+            "name" : "Account"
+          } ]
+        },
+        "componentName" : "forceCommunity:globalSearchInput",
+        "id" : "e497e3b6-a290-495f-99ef-b2cefecffb9b",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "bc9b7a14-739e-4ca3-8b6e-55fd961f0012",
+      "regionName" : "search",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "accountManagementLabel" : "Account Management",
+          "communityBuilderLabel" : "Experience Builder",
+          "communitySetupLabel" : "Salesforce Setup",
+          "contactSupportLabel" : "Contact Support",
+          "filterName" : "MyCases",
+          "homeLabel" : "Home",
+          "includeContactSupport" : true,
+          "includeMessages" : false,
+          "loginLabel" : "Login",
+          "logoutLabel" : "Logout",
+          "myAccountLabel" : "My Account",
+          "showAccountManagement" : true,
+          "showUserSettings" : true,
+          "userSettingsLabel" : "My Settings",
+          "viewProfileLabel" : "My Profile"
+        },
+        "componentName" : "selfService:userProfileMenu",
+        "id" : "6cc2723c-4707-47b1-a5aa-1288dd527470",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "b062da7b-6e5b-4d8a-87fe-40238cc5ba72",
+      "regionName" : "profileMenu",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "NavigationMenuEditorRefresh" : "",
+          "hideAppLauncher" : true,
+          "hideHomeText" : true
+        },
+        "componentName" : "forceCommunity:globalNavigation",
+        "id" : "1b98eac1-5654-4d4e-9cf5-d337edd7705d",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "a938dee7-1277-426e-ab08-a07f41fe5dcd",
+      "regionName" : "navBar",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1170,
+      "headerBgColor" : "rgba(0, 0, 0, 0)",
+      "isHeaderPinned" : false,
+      "isHeroUnderHeader" : false,
+      "isPageWidthFixed" : true,
+      "showHeader" : true,
+      "showHero" : true
+    },
+    "componentName" : "siteforce:themeLayoutStarter",
+    "id" : "76457cfb-1759-4d54-b936-40a5552ab160",
+    "label" : "ServiceNotAvailable",
+    "regions" : [ {
+      "id" : "efc63467-583c-4994-9c87-caa17c6c16d1",
+      "regionName" : "themeHeader",
+      "type" : "region"
+    }, {
+      "id" : "96a9937f-9b69-41fb-87e4-b1e4f4a89028",
+      "regionName" : "themeFooter",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  } ]
+}

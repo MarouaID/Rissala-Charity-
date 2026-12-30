@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <!-- Le site lui-meme : pages, composants, theme -->
+    <types>
+        <members>*</members>
+        <name>ExperienceBundle</name>
+    </types>
+    <!-- Reglages du site : membres, connexion, e-mails -->
+    <types>
+        <members>*</members>
+        <name>Network</name>
+    </types>
+    <!-- Adresse et domaine du site -->
+    <types>
+        <members>*</members>
+        <name>CustomSite</name>
+    </types>
+    <!-- Menu de navigation (Mes Familles, Enfants, Visites) -->
+    <types>
+        <members>*</members>
+        <name>NavigationMenu</name>
+    </types>
+    <!-- Profil des assistantes du portail -->
+    <types>
+        <members>Assistante Rissala</members>
+        <name>Profile</name>
+    </types>
+    <!-- Acces au Generateur pour une licence Salesforce Platform -->
+    <types>
+        <members>RIS_Portail_Generateur</members>
+        <name>PermissionSet</name>
+    </types>
+    <!-- Role de la direction (proprietaire du compte partenaire) -->
+    <types>
+        <members>Direction</members>
+        <name>Role</name>
+    </types>
+    <version>68.0</version>
+</Package>
