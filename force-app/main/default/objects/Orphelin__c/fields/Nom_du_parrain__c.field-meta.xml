@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nom_du_parrain__c</fullName>
+    <description>Prénom et initiale du parrain, affichés dans le portail des assistantes sans leur donner accès à la fiche du donateur</description>
+    <externalId>false</externalId>
+    <formula>IF(ISBLANK(Parrain__c), &quot;&quot;, Parrain__r.FirstName &amp; &quot; &quot; &amp; LEFT(Parrain__r.LastName, 1) &amp; &quot;.&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Parrain (portail)</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -6,7 +6,7 @@
     <columns>Age__c</columns>
     <columns>Niveau_scolaire__c</columns>
     <columns>Statut_parrainage__c</columns>
-    <columns>Parrain__c</columns>
+    <columns>Nom_du_parrain__c</columns>
     <filterScope>Everything</filterScope>
     <label>Tous</label>
 </ListView>
