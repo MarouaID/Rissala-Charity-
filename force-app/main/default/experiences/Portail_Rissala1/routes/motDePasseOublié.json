@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "bc97a4a9-0fba-4f04-94eb-b3ecef750097",
+  "appPageId" : "760e92a5-be2d-4533-9e64-ba8eb9dabb3e",
+  "configurationTags" : [ ],
+  "devName" : "Forgot_Password",
+  "id" : "0ab33c69-604b-4f2b-a794-45761a0b220c",
+  "label" : "Mot de passe oublié",
+  "routeType" : "forgot-password",
+  "type" : "route",
+  "urlPrefix" : "ForgotPassword"
+}

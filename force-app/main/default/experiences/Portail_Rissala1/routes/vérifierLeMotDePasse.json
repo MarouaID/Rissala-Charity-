@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "a8c1d630-a72d-4b70-96b6-87db54cecf3f",
+  "appPageId" : "760e92a5-be2d-4533-9e64-ba8eb9dabb3e",
+  "configurationTags" : [ ],
+  "devName" : "Check_Password",
+  "id" : "97e2cbc8-551d-4e4e-bcc7-03da23da3f35",
+  "label" : "Vérifier le mot de passe",
+  "routeType" : "check-password",
+  "type" : "route",
+  "urlPrefix" : "CheckPasswordResetEmail"
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Orphelin_parraine__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Orphelin parrainé</label>
+    <referenceTo>Orphelin__c</referenceTo>
+    <relationshipLabel>Dons récurrents</relationshipLabel>
+    <relationshipName>Dons_recurrents</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

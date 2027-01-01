@@ -1,0 +1,58 @@
+{
+  "appPageId" : "760e92a5-be2d-4533-9e64-ba8eb9dabb3e",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "a8c1d630-a72d-4b70-96b6-87db54cecf3f",
+  "label" : "Vérifier le mot de passe",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "richTextValue" : "<div style=\"text-align: center;\"><span style=\"font-size:22px\">NOW, CHECK YOUR EMAIL</span></div>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "3ccc71a9-cc08-474f-ab8b-6d58270106c0",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "richTextValue" : "<div style=\"text-align: center;\">Check the email account associated with your user name for instructions on resetting your password. Remember to look in your spam folder, where automated messages sometimes filter.   If you still can't log in, contact your administrator.</div>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "8c562ccb-df06-497a-9ca3-f78576a20e74",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "richTextValue" : "<div style=\"text-align: center;\"><a class=\"inverseTextColor\" href=\"./\">Back to login</a></div>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "46309e09-8a6e-4602-b823-4aaba2e4c8c3",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "e8be11be-19a4-4cc5-9c66-e36962aca96c",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Vérifier le mot de passe"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "ff2e7275-f0c3-4538-b78c-9d6883883b55",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "419d0e40-cbc8-4f92-973a-b25089320660",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Login",
+  "type" : "view",
+  "viewType" : "check-password"
+}

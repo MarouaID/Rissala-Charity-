@@ -1,0 +1,1 @@
+SELECT Subject, FromAddress, ToAddress, Status, IsBounced, CreatedDate FROM EmailMessage ORDER BY CreatedDate DESC LIMIT 5

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sexe__c</fullName>
+    <label>Sexe</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Garcon</fullName><default>false</default><label>Garçon</label></value>
+            <value><fullName>Fille</fullName><default>false</default><label>Fille</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Statut_parrainage__c</fullName>
+    <label>Statut de parrainage</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Non_parraine</fullName><default>true</default><label>Non parrainé</label></value>
+            <value><fullName>Parraine</fullName><default>false</default><label>Parrainé</label></value>
+            <value><fullName>Parrainage_termine</fullName><default>false</default><label>Parrainage terminé</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
