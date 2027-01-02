@@ -5,6 +5,9 @@
             <template lwc:if={isHome}>
                 <c-rissala-home welcome-title={welcomeTitle} welcome-text={welcomeText} onnavigate={handleNavigate}></c-rissala-home>
             </template>
+            <template lwc:elseif={isBeneficiaries}>
+                <c-rissala-beneficiaries onback={goHome}></c-rissala-beneficiaries>
+            </template>
             <template lwc:else>
                 <section class="panel">
                     <p class="eyebrow">Espace assistantes de terrain</p>

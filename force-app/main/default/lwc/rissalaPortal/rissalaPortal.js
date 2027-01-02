@@ -12,6 +12,7 @@ export default class RissalaPortal extends LightningElement {
     @api contactPhone = '';
     currentPage = 'home';
     get isHome() { return this.currentPage === 'home'; }
+    get isBeneficiaries() { return this.currentPage === 'beneficiaires'; }
     get moduleTitle() { return MODULES[this.currentPage]?.title || ''; }
     get moduleDescription() { return MODULES[this.currentPage]?.description || ''; }
     handleNavigate(event) { this.goTo(event.detail.page); }
@@ -21,6 +22,7 @@ export default class RissalaPortal extends LightningElement {
         this.currentPage = page;
         requestAnimationFrame(() => {
             if (page === 'home') this.template.querySelector('c-rissala-home')?.focusHeading();
+            else if (page === 'beneficiaires') this.template.querySelector('c-rissala-beneficiaries')?.focusHeading();
             else this.template.querySelector('[data-heading]')?.focus();
         });
     }

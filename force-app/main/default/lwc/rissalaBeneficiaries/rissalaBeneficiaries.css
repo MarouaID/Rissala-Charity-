@@ -1,0 +1,17 @@
+:host { display: block; color: #333; font-family: Arial, sans-serif; }
+* { box-sizing: border-box; }
+.workspace { background: white; border: 1px solid #f2dcc9; border-radius: 22px; padding: clamp(1rem, 3vw, 2.5rem); }
+.back { color: #843700; background: transparent; border: 0; cursor: pointer; padding: .4rem 0; margin-bottom: 1rem; font-weight: 600; }
+.eyebrow { color: #a8470a; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 700; }
+h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; margin: .4rem 0; }
+h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; }
+.intro, .hint { line-height: 1.6; color: #555; }
+.tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1.5rem 0; }
+.tab, .edit { border: 1px solid #f2c9a5; background: #fff9f3; border-radius: 999px; padding: .7rem 1.1rem; color: #843700; font-weight: 700; cursor: pointer; }
+.tab.active, .edit { background: #a8470a; color: white; border-color: #a8470a; }
+.form-panel { background: #fff9f3; border-radius: 16px; padding: clamp(1rem, 2vw, 1.5rem); }
+.record { margin-top: 1.25rem; }
+.edit { margin-top: 1rem; }
+.message { background: #e7f5e8; border-radius: 8px; padding: .8rem; margin: .75rem 0; color: #235b2b; }
+.hint { margin-top: 1rem; }
+button:focus-visible { outline: 3px solid #155b91; outline-offset: 3px; }
