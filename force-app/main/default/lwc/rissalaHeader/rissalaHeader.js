@@ -1,5 +1,5 @@
 import { LightningElement, api } from 'lwc';
-import logo from '@salesforce/resourceUrl/RissalaLogo';
+import logo from '@salesforce/resourceUrl/RissalaMark';
 const PAGES = [
     { id: 'home', label: 'Accueil' },
     { id: 'beneficiaires', label: 'Bénéficiaires' },

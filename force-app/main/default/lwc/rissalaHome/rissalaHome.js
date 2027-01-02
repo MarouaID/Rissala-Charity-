@@ -1,5 +1,5 @@
 import { LightningElement, api } from 'lwc';
-import logo from '@salesforce/resourceUrl/RissalaLogo';
+import logo from '@salesforce/resourceUrl/RissalaMark';
 export default class RissalaHome extends LightningElement {
     @api welcomeTitle = 'Espace des assistantes de terrain';
     @api welcomeText = 'Retrouvez les outils de Rissala Charity pour enregistrer les bénéficiaires, suivre les enfants et renseigner les visites.';
