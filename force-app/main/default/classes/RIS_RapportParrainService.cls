@@ -1,6 +1,13 @@
 // La logique du rapport annuel au parrain.
 public with sharing class RIS_RapportParrainService {
 
+    // Nom d'affichage de l'adresse e-mail de l'organisation (Configuration >
+    // Adresses e-mail de l'organisation). Si elle existe, les rapports partent
+    // toujours de cette adresse, quelle que soit la personne qui valide la visite.
+    public static final String EXPEDITEUR = 'Association Rissala';
+    private static Boolean adresseCherchee = false;
+    private static Id idAdresseOrganisation;
+
     // Rédige le message, l'enregistre sur la visite et l'envoie au parrain
     public static void envoyerRapports(List<Id> visiteIds) {
         List<Visite__c> visites = RIS_VisiteSelector.pourRapportParrain(visiteIds);
@@ -79,10 +86,33 @@ public with sharing class RIS_RapportParrainService {
         mail.setTargetObjectId(v.Orphelin__r.Parrain__c);
         mail.setWhatId(v.Id);
         mail.setSaveAsActivity(true);
-        mail.setSenderDisplayName('Association Rissala');
+        // Salesforce interdit d'utiliser les deux en même temps :
+        // l'adresse de l'association si elle existe, sinon le nom d'affichage seul
+        Id adresse = adresseOrganisation();
+        if (adresse != null) {
+            mail.setOrgWideEmailAddressId(adresse);
+        } else {
+            mail.setSenderDisplayName(EXPEDITEUR);
+        }
         mail.setSubject('Des nouvelles de ' + prenom(v.Orphelin__r.Name) + ' - Association Rissala');
         mail.setPlainTextBody(message);
         return mail;
+    }
+
+    // L'adresse e-mail de l'organisation « Association Rissala », ou null si elle
+    // n'existe pas (par exemple dans une org de développement).
+    // Recherchée une seule fois par transaction (une seule requête, même pour 200 visites).
+    @TestVisible
+    private static Id adresseOrganisation() {
+        if (!adresseCherchee) {
+            for (OrgWideEmailAddress a : [
+                SELECT Id FROM OrgWideEmailAddress WHERE DisplayName = :EXPEDITEUR LIMIT 1
+            ]) {
+                idAdresseOrganisation = a.Id;
+            }
+            adresseCherchee = true;
+        }
+        return idAdresseOrganisation;
     }
 
     // Le prénom : le premier mot du nom de l'enfant
