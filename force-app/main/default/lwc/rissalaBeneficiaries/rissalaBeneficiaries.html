@@ -1,0 +1,49 @@
+<template>
+    <section class="workspace">
+        <button class="back" onclick={goBack}>← Retour à l’accueil</button>
+        <p class="eyebrow">Espace assistantes de terrain</p>
+        <h1 tabindex="-1" data-heading>Bénéficiaires</h1>
+        <p class="intro">Créez un dossier ou retrouvez une bénéficiaire pour consulter ses informations.</p>
+        <div class="tabs" aria-label="Mode de gestion">
+            <button class={browseClass} aria-pressed={isBrowse} onclick={showBrowse}>Consulter</button>
+            <button class={createClass} aria-pressed={isCreate} onclick={showCreate}>Nouveau dossier</button>
+        </div>
+        <template lwc:if={message}>
+            <p class="message" role="status">{message}</p>
+        </template>
+        <template lwc:if={isCreate}>
+            <div class="form-panel">
+                <h2>Créer une bénéficiaire</h2>
+                <lightning-record-form object-api-name="Beneficiaire__c" fields={fields}
+                    mode="edit" columns="2" onsuccess={handleSuccess} oncancel={showBrowse}>
+                </lightning-record-form>
+            </div>
+        </template>
+        <template lwc:else>
+            <div class="form-panel">
+                <lightning-record-picker label="Rechercher une bénéficiaire" object-api-name="Beneficiaire__c"
+                    value={selectedId} onchange={handleSelect}>
+                </lightning-record-picker>
+                <template lwc:if={selectedId}>
+                    <div class="record">
+                        <template lwc:if={editing}>
+                            <lightning-record-form object-api-name="Beneficiaire__c" record-id={selectedId}
+                                fields={fields} mode="edit" columns="2" onsuccess={handleSuccess}
+                                oncancel={cancelEdit}>
+                            </lightning-record-form>
+                        </template>
+                        <template lwc:else>
+                            <lightning-record-form object-api-name="Beneficiaire__c" record-id={selectedId}
+                                fields={fields} mode="view" columns="2">
+                            </lightning-record-form>
+                            <button class="edit" onclick={startEdit}>Modifier le dossier</button>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <p class="hint">Sélectionnez un dossier pour afficher ses informations.</p>
+                </template>
+            </div>
+        </template>
+    </section>
+</template>

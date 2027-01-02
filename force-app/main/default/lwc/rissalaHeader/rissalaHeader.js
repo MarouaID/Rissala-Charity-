@@ -1,10 +1,10 @@
 import { LightningElement, api } from 'lwc';
-import logo from '@salesforce/resourceUrl/RissalaLogo';
+import logo from '@salesforce/resourceUrl/RissalaMark';
 const PAGES = [
     { id: 'home', label: 'Accueil' },
-    { id: 'dossier', label: 'Mon dossier' },
-    { id: 'info', label: 'Mes informations' },
-    { id: 'contact', label: 'Contact' }
+    { id: 'beneficiaires', label: 'Bénéficiaires' },
+    { id: 'orphelins', label: 'Orphelins' },
+    { id: 'visites', label: 'Visites' }
 ];
 export default class RissalaHeader extends LightningElement {
     @api currentPage = 'home';

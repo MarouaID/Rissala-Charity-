@@ -1,14 +1,14 @@
 import { LightningElement, api } from 'lwc';
-import logo from '@salesforce/resourceUrl/RissalaLogo';
+import logo from '@salesforce/resourceUrl/RissalaMark';
 export default class RissalaHome extends LightningElement {
-    @api welcomeTitle = 'Bienvenue chez Rissala Charity';
-    @api welcomeText = 'Un espace dédié aux familles que nous accompagnons. Retrouvez ici les informations de votre dossier et restez en contact avec notre association.';
+    @api welcomeTitle = 'Espace des assistantes de terrain';
+    @api welcomeText = 'Retrouvez les outils de Rissala Charity pour enregistrer les bénéficiaires, suivre les enfants et renseigner les visites.';
     logoUrl = logo;
     get cards() {
         return [
-            { id: 'dossier', label: 'Mon dossier', icon: 'standard:record', description: 'Retrouvez le suivi de votre dossier.' },
-            { id: 'info', label: 'Mes informations', icon: 'standard:contact', description: 'Consultez vos informations personnelles.' },
-            { id: 'contact', label: 'Contacter l’association', icon: 'standard:voice_call', description: 'Retrouvez les coordonnées de notre équipe.' }
+            { id: 'beneficiaires', label: 'Bénéficiaires', icon: 'standard:contact', description: 'Enregistrer et consulter les dossiers des familles.' },
+            { id: 'orphelins', label: 'Orphelins', icon: 'standard:record', description: 'Retrouver les enfants liés aux bénéficiaires.' },
+            { id: 'visites', label: 'Visites', icon: 'standard:task', description: 'Préparer et consulter le suivi des visites.' }
         ];
     }
     @api focusHeading() { this.template.querySelector('[data-heading]')?.focus(); }

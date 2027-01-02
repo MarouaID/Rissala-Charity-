@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Beneficiaire__c$Name</field>
+    </columns>
+    <columns>
+        <field>Beneficiaire__c$Ville__c</field>
+    </columns>
+    <columns>
+        <field>Beneficiaire__c$Statut__c</field>
+    </columns>
+    <description>Nombre de dossiers bénéficiaires par ville.</description>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Beneficiaire__c$Ville__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Familles par ville</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>RIS_Beneficiaires__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Beneficiaire__c$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

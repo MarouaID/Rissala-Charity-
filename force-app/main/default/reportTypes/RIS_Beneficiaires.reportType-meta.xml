@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Beneficiaire__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>Suivi des familles accompagnées par Rissala Charity.</description>
+    <label>Bénéficiaires Rissala</label>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Id</field>
+            <table>Beneficiaire__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Beneficiaire__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>CreatedDate</field>
+            <table>Beneficiaire__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Ville__c</field>
+            <table>Beneficiaire__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Statut__c</field>
+            <table>Beneficiaire__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Situation_familiale__c</field>
+            <table>Beneficiaire__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Profession__c</field>
+            <table>Beneficiaire__c</table>
+        </columns>
+        <masterLabel>Bénéficiaires</masterLabel>
+    </sections>
+</ReportType>
