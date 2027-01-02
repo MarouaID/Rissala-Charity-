@@ -1,0 +1,27 @@
+<template>
+<section class="hero">
+                    <div class="hero-copy">
+                        <p class="eyebrow">Espace familles</p>
+                        <h1 tabindex="-1" data-heading>{welcomeTitle}</h1>
+                        <p class="intro">{welcomeText}</p>
+                        <button class="primary" data-page="dossier" onclick={navigate}>Découvrir mon dossier <span aria-hidden="true">→</span></button>
+                    </div>
+                    <div class="hero-art">
+                        <img src={logoUrl} alt="Logo Rissala Charity" />
+                    </div>
+                </section>
+                <section class="section" aria-labelledby="services-title">
+                    <p class="eyebrow">Navigation</p>
+                    <h2 id="services-title">Votre espace personnel</h2>
+                    <div class="cards">
+                        <template for:each={cards} for:item="card">
+                            <button key={card.id} class="card" data-page={card.id} onclick={navigate}>
+                                <span class="icon-wrap"><lightning-icon icon-name={card.icon} size="small" alternative-text=""></lightning-icon></span>
+                                <span class="card-title">{card.label}</span>
+                                <span class="card-description">{card.description}</span>
+                                <span class="card-action">Ouvrir <span aria-hidden="true">→</span></span>
+                            </button>
+                        </template>
+                    </div>
+                </section>
+</template>

@@ -1,46 +1,10 @@
 <template>
     <div class="portal">
-        <header class="topbar">
-            <button class="brand" data-page="home" onclick={navigate} aria-label="Rissala Charity, accueil">
-                <img class="brand-logo" src={logoUrl} alt="" />
-                <span>Rissala <strong>Charity</strong></span>
-            </button>
-            <button class="menu-toggle" onclick={toggleMenu} aria-expanded={menuExpanded}>Menu</button>
-            <nav class={menuClass} aria-label="Navigation du portail">
-                <template for:each={navigation} for:item="item">
-                    <button key={item.id} class={item.cssClass} data-page={item.id}
-                        aria-current={item.current} onclick={navigate}>{item.label}</button>
-                </template>
-            </nav>
-        </header>
+        <c-rissala-header current-page={currentPage} onnavigate={handleNavigate}></c-rissala-header>
 
         <main class="main">
             <template lwc:if={isHome}>
-                <section class="hero">
-                    <div class="hero-copy">
-                        <p class="eyebrow">Espace familles</p>
-                        <h1 tabindex="-1" data-heading>{welcomeTitle}</h1>
-                        <p class="intro">{welcomeText}</p>
-                        <button class="primary" data-page="dossier" onclick={navigate}>Découvrir mon dossier <span aria-hidden="true">→</span></button>
-                    </div>
-                    <div class="hero-art">
-                        <img src={logoUrl} alt="Logo Rissala Charity" />
-                    </div>
-                </section>
-                <section class="section" aria-labelledby="services-title">
-                    <p class="eyebrow">Navigation</p>
-                    <h2 id="services-title">Votre espace personnel</h2>
-                    <div class="cards">
-                        <template for:each={cards} for:item="card">
-                            <button key={card.id} class="card" data-page={card.id} onclick={navigate}>
-                                <span class="icon-wrap"><lightning-icon icon-name={card.icon} size="small" alternative-text=""></lightning-icon></span>
-                                <span class="card-title">{card.label}</span>
-                                <span class="card-description">{card.description}</span>
-                                <span class="card-action">Ouvrir <span aria-hidden="true">→</span></span>
-                            </button>
-                        </template>
-                    </div>
-                </section>
+                <c-rissala-home welcome-title={welcomeTitle} welcome-text={welcomeText} onnavigate={handleNavigate}></c-rissala-home>
             </template>
             <template lwc:elseif={isDossier}>
                 <section class="panel">
@@ -78,9 +42,6 @@
                 </section>
             </template>
         </main>
-        <footer class="footer">
-            <strong>Rissala Charity</strong>
-            <span>Un espace dédié aux familles accompagnées.</span>
-        </footer>
+        <c-rissala-footer></c-rissala-footer>
     </div>
 </template>
