@@ -1,21 +1,23 @@
 import { LightningElement, api } from 'lwc';
+const MODULES = {
+    beneficiaires: { title: 'Bénéficiaires', description: 'Espace de gestion des dossiers des familles.' },
+    orphelins: { title: 'Orphelins', description: 'Espace de suivi des enfants liés aux bénéficiaires.' },
+    visites: { title: 'Visites', description: 'Espace de saisie et de suivi des visites.' }
+};
 export default class RissalaPortal extends LightningElement {
-    @api welcomeTitle = 'Bienvenue chez Rissala Charity';
-    @api welcomeText = 'Un espace dédié aux familles que nous accompagnons. Retrouvez ici les informations de votre dossier et restez en contact avec notre association.';
+    @api welcomeTitle = 'Espace des assistantes de terrain';
+    @api welcomeText = 'Retrouvez les outils de Rissala Charity pour enregistrer les bénéficiaires, suivre les enfants et renseigner les visites.';
+    // Conservées pour les configurations existantes dans Experience Builder.
     @api contactEmail = '';
     @api contactPhone = '';
     currentPage = 'home';
     get isHome() { return this.currentPage === 'home'; }
-    get isDossier() { return this.currentPage === 'dossier'; }
-    get isInfo() { return this.currentPage === 'info'; }
-    get isContact() { return this.currentPage === 'contact'; }
-    get emailLink() { return this.contactEmail ? 'mailto:' + this.contactEmail : ''; }
-    get phoneLink() { return this.contactPhone ? 'tel:' + this.contactPhone.replace(/[^+0-9]/g, '') : ''; }
-    get hasNoContact() { return !this.contactEmail && !this.contactPhone; }
+    get moduleTitle() { return MODULES[this.currentPage]?.title || ''; }
+    get moduleDescription() { return MODULES[this.currentPage]?.description || ''; }
     handleNavigate(event) { this.goTo(event.detail.page); }
-    navigate(event) { this.goTo(event.currentTarget.dataset.page); }
+    goHome() { this.goTo('home'); }
     goTo(page) {
-        if (!['home', 'dossier', 'info', 'contact'].includes(page)) return;
+        if (page !== 'home' && !Object.prototype.hasOwnProperty.call(MODULES, page)) return;
         this.currentPage = page;
         requestAnimationFrame(() => {
             if (page === 'home') this.template.querySelector('c-rissala-home')?.focusHeading();
