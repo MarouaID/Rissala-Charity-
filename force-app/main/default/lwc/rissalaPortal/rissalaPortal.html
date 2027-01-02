@@ -1,0 +1,47 @@
+<template>
+    <div class="portal">
+        <c-rissala-header current-page={currentPage} onnavigate={handleNavigate}></c-rissala-header>
+
+        <main class="main">
+            <template lwc:if={isHome}>
+                <c-rissala-home welcome-title={welcomeTitle} welcome-text={welcomeText} onnavigate={handleNavigate}></c-rissala-home>
+            </template>
+            <template lwc:elseif={isDossier}>
+                <section class="panel">
+                    <p class="eyebrow">Espace familles</p>
+                    <h1 tabindex="-1" data-heading>Mon dossier</h1>
+                    <p>Retrouvez ici le suivi de votre dossier bénéficiaire.</p>
+                    <div class="notice">Les données du dossier seront affichées après leur intégration à Salesforce.</div>
+                    <button class="secondary" data-page="home" onclick={navigate}>Retour à l’accueil</button>
+                </section>
+            </template>
+            <template lwc:elseif={isInfo}>
+                <section class="panel">
+                    <p class="eyebrow">Espace familles</p>
+                    <h1 tabindex="-1" data-heading>Mes informations</h1>
+                    <p>Cet espace est prévu pour vos coordonnées et vos informations personnelles.</p>
+                    <div class="notice">Aucune information personnelle n’est affichée pour le moment.</div>
+                    <button class="secondary" data-page="home" onclick={navigate}>Retour à l’accueil</button>
+                </section>
+            </template>
+            <template lwc:elseif={isContact}>
+                <section class="panel">
+                    <p class="eyebrow">Notre équipe</p>
+                    <h1 tabindex="-1" data-heading>Contacter l’association</h1>
+                    <p>Besoin d’aide ? Retrouvez les coordonnées de Rissala Charity ci-dessous.</p>
+                    <template lwc:if={contactEmail}>
+                        <a class="contact-link" href={emailLink}>Écrire à {contactEmail}</a>
+                    </template>
+                    <template lwc:if={contactPhone}>
+                        <a class="contact-link" href={phoneLink}>Appeler le {contactPhone}</a>
+                    </template>
+                    <template lwc:if={hasNoContact}>
+                        <div class="notice">Les coordonnées de l’association seront ajoutées dans les propriétés du composant.</div>
+                    </template>
+                    <button class="secondary" data-page="home" onclick={navigate}>Retour à l’accueil</button>
+                </section>
+            </template>
+        </main>
+        <c-rissala-footer></c-rissala-footer>
+    </div>
+</template>

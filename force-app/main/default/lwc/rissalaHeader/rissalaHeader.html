@@ -1,0 +1,14 @@
+<template>
+<header class="topbar">
+            <button class="brand" data-page="home" onclick={navigate} aria-label="Rissala Charity, accueil">
+                <img class="brand-logo" src={logoUrl} alt="" />
+                <span>Rissala <strong>Charity</strong></span>
+            </button>
+            <button class="menu-toggle" onclick={toggleMenu} aria-expanded={menuExpanded}>Menu</button>
+            <nav class={menuClass} aria-label="Navigation du portail">
+                <template for:each={navigation} for:item="item">
+                    <button key={item.id} class={item.cssClass} data-page={item.id}
+                        aria-current={item.current} onclick={navigate}>{item.label}</button>
+                </template>
+            </nav></header>
+</template>
